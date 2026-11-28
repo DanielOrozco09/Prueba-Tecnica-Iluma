@@ -1,0 +1,14 @@
+issue,rows_affected,decision
+MaterialCode malformed (MAT-0xxxx),16,Normalised to MAT-xxxx; all now match the material master
+Center column disagrees with POSampleID suffix,2,Use the suffix (context PDF: 'the letter suffix is the receiving center'); affects which benchmark is used
+OrderDate outside stated scope (Jan-Sep 2024),1,"Kept in file, excluded from analysis"
+TransportCostUSD missing,4,Imputed per-unit median of same material & buying mode; flagged
+DaysInStorage missing,5,Holding cost/expiry can't be computed -> excluded from landed-cost analysis
+BatchNumber reused across different POs/materials,6,Not used as a key; flagged (batch IDs probably not globally unique)
+NegotiatorID missing,12,Not needed for this analysis; no action
+"DaysInStorage populated on services/UNKNOWN materials (no shelf life, no storage cost)",40,Excluded from landed-cost analysis (a freight or a fee is not stored; UNKNOWN has no cost data). Price comparison only
+Single order larger than total center capacity,3,"Physically impossible under any sharing rule. Transport/unit is in line with other orders of the same material, so it doesn't look like an extra-zero typo. Kept, but reported separately"
+No benchmark for material-center pair,27,Fallback: median Contract price of the material (all centers)
+Order > 60 days after last benchmark point (stale reference),41,Kept; flagged. Benchmark ends Apr-Jun while orders run to Sep
+Spot order priced at/above reference (label questionable),5,"Kept: BuyingMode is a working label, not a system field"
+No benchmark and no Contract order for the material (no baseline possible),1,Excluded from landed-cost analysis
